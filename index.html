@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+
+/* CSS VARIABLES */
+:root {
+    --primary-color: #39266f;
+    --background-color: #f5efff;
+    --card-color: white;
+    --text-color: #29204f;
+    --border-radius: 15px;
+}
+
+/* Universal Selector */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+
+/* NAVIGATION BAR */
+.navbar {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* PSEUDO CLASSES */
+.nav-links a:hover {
+    background-color: #8053d9;
+}
+
+.nav-links a:first-child {
+    background-color: #8053d9;
+}
+
+/* MAIN DASHBOARD */
+.dashboard {
+    display: grid;
+
+    grid-template-columns: 1.2fr 1fr;
+
+    grid-template-areas:
+        "analysis grid";
+
+    gap: 25px;
+    padding: 30px;
+}
+
+/* LEFT PANEL */
+.analysis {
+    grid-area: analysis;
+    background-color: var(--card-color);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 10px #d8cbed;
+}
+
+/* STATISTICS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat-card {
+    padding: 20px 10px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.purple {
+    background-color: #efddff;
+}
+
+.blue {
+    background-color: #d9edff;
+}
+
+.green {
+    background-color: #d9f7e8;
+}
+
+/* BAR CHART */
+.chart {
+    height: 180px;
+    display: flex;
+    align-items: end;
+    justify-content: space-around;
+    border-left: 2px solid #aaa;
+    border-bottom: 2px solid #aaa;
+    margin-top: 20px;
+    padding: 0 20px;
+}
+
+.bar {
+    width: 40px;
+    background-color: #9054e9;
+    border-radius: 5px 5px 0 0;
+}
+
+.bar1 {
+    height: 40%;
+}
+
+.bar2 {
+    height: 55%;
+}
+
+.bar3 {
+    height: 70%;
+}
+
+.bar4 {
+    height: 90%;
+}
+
+.months {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 8px;
+}
+
+/* RIGHT PANEL */
+.grid-panel {
+    grid-area: grid;
+    background-color: var(--card-color);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: 0 3px 10px #d8cbed;
+}
+
+/* CSS GRID */
+.grid-container {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.grid-card {
+    padding: 35px 10px;
+    text-align: center;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+/* PSEUDO CLASS */
+.grid-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 12px #ccc;
+}
+
+.grid-card:first-child {
+    border: 2px solid #f4b9db;
+}
+
+.pink {
+    background-color: #ffe0f0;
+}
+
+.light-blue {
+    background-color: #dceeff;
+}
+
+.light-green {
+    background-color: #dcf7e9;
+}
+
+.yellow {
+    background-color: #fff0c5;
+}
+
+/* FOOTER */
+footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+
+        grid-template-areas:
+            "analysis"
+            "grid";
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <h2>📊 My Dashboard</h2>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#reports">Reports</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div id="home" class="dashboard">
+        <!-- Left Panel: Data Analysis -->
+        <section class="analysis">
+
+            <h2>Data Analysis Dashboard</h2>
+
+            <!-- Statistics -->
+            <div id="dashboard" class="stats">
+
+                <div class="stat-card purple">
+                    <h3>Users</h3>
+                    <h2>1,240</h2>
+                </div>
+
+                <div class="stat-card blue">
+                    <h3>Orders</h3>
+                    <h2>320</h2>
+                </div>
+
+                <div class="stat-card green">
+                    <h3>Revenue</h3>
+                    <h2>₹45,200</h2>
+                </div>
+
+            </div>
+
+            <!-- Simple Bar Chart -->
+            <h3>Monthly Analysis</h3>
+
+            <div id="reports" class="chart">
+
+                <div class="bar bar1"></div>
+                <div class="bar bar2"></div>
+                <div class="bar bar3"></div>
+                <div class="bar bar4"></div>
+
+            </div>
+
+            <div class="months">
+                <span>Jan</span>
+                <span>Feb</span>
+                <span>Mar</span>
+                <span>Apr</span>
+            </div>
+
+        </section>
+
+
+        <!-- Right Panel: Grid Layout -->
+        <section id="about" class="grid-panel">
+
+            <h2>Grid Layout</h2>
+
+            <div class="grid-container">
+
+                <div class="grid-card pink">
+                    <h1>🖥</h1>
+                    <h3>Web Apps</h3>
+                </div>
+
+                <div class="grid-card light-blue">
+                    <h1>📚</h1>
+                    <h3>Projects</h3>
+                </div>
+
+                <div class="grid-card light-green">
+                    <h1>⚙️</h1>
+                    <h3>Settings</h3>
+                </div>
+
+                <div class="grid-card yellow">
+                    <h1>👤</h1>
+                    <h3>Profile</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 My Dashboard. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
